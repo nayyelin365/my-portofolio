@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import type { App } from "@/data/portfolio";
 
 function StoreLink({ href, store, app }: { href: string; store: string; app: string }) {
@@ -15,16 +16,20 @@ function StoreLink({ href, store, app }: { href: string; store: string; app: str
   );
 }
 
-export function AppPanel({ app }: { app: App }) {
+export function AppPanel({ app, column }: { app: App; column: number }) {
   return (
-    <article id={app.id} className="flex scroll-mt-6 flex-col rounded-3xl bg-panel p-6 sm:p-8">
+    <article
+      id={app.id}
+      style={{ "--column": column } as CSSProperties}
+      className="card flex scroll-mt-6 flex-col rounded-3xl bg-panel p-6 sm:p-8"
+    >
       <div className="flex items-center gap-4">
         <Image
           src={`/apps/${app.icon}`}
           alt=""
           width={64}
           height={64}
-          className="size-16 shrink-0 rounded-2xl bg-white object-cover"
+          className="icon size-16 shrink-0 rounded-2xl bg-white object-cover"
         />
         <div>
           <h3 className="text-2xl leading-tight font-bold">{app.name}</h3>

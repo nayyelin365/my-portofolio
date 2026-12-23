@@ -1,9 +1,25 @@
 import Image from "next/image";
 import { AppPanel } from "@/components/app-panel";
+import { CaseStudy } from "@/components/case-study";
 import { ClientPanel } from "@/components/client-panel";
+import { HeroDrift } from "@/components/hero-drift";
 import { HeroPhoto } from "@/components/hero-photo";
+import { SpotlightGrid } from "@/components/spotlight-grid";
 import type { Credential } from "@/data/portfolio";
-import { apps, certificates, clientApps, education, jobs, languages, links, skills } from "@/data/portfolio";
+import {
+  apps,
+  balloneStudy,
+  certificates,
+  clientApps,
+  education,
+  flavorhubStudy,
+  jobs,
+  languages,
+  links,
+  skills,
+} from "@/data/portfolio";
+
+const otherApps = apps.filter((app) => app.id !== balloneStudy.id);
 
 const nav = [
   ["Apps", "#apps"],
@@ -13,6 +29,7 @@ const nav = [
 ];
 
 const social = [
+  ["CV", links.cv],
   ["LinkedIn", links.linkedin],
   ["GitHub", links.github],
   ["Medium", links.medium],
@@ -23,7 +40,8 @@ const heading = "text-4xl font-bold leading-[1.05] tracking-tight text-balance s
 function Hero() {
   return (
     <header className="relative flex flex-col bg-black lg:min-h-[min(100svh,900px)] lg:flex-row">
-      <div className="gutter flex flex-col lg:w-[52%] lg:pr-8">
+      <HeroDrift className="absolute inset-y-0 left-0 hidden h-full w-[52%] lg:block" />
+      <div className="gutter relative flex flex-col lg:w-[52%] lg:pr-8">
         <nav aria-label="Main" className="-mx-3 flex flex-wrap py-4 font-semibold">
           {nav.map(([label, href]) => (
             <a
@@ -40,9 +58,9 @@ function Hero() {
           <h1 className="text-[clamp(3.75rem,9.4vw,9rem)] font-bold leading-[0.88] tracking-[-0.045em]">
             Nay Ye Lin
           </h1>
-          <p className="mt-7 max-w-[30ch] text-xl leading-snug sm:text-2xl">
-            Senior Flutter Developer at HTUT, working remotely from Bangkok. I build Android
-            and iOS apps.
+          <p className="mt-7 max-w-[34ch] text-xl leading-snug sm:text-2xl">
+            Senior Flutter Developer at HTUT, remote from Bangkok. I led HTUT’s move from native
+            to Flutter, and three of my apps have passed 100,000 downloads.
           </p>
           <div className="mt-8 flex flex-wrap gap-3 text-lg font-semibold">
             <a
@@ -57,7 +75,19 @@ function Hero() {
             >
               See the apps
             </a>
+            <a
+              href={links.cv}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-13 items-center px-1 underline decoration-2 underline-offset-6 transition-colors hover:text-muted"
+            >
+              Download CV
+            </a>
           </div>
+          <p className="mt-6 inline-flex items-center gap-2.5 text-lg">
+            <span aria-hidden="true" className="size-2.5 rounded-full bg-[#54c5f8]" />
+            Open to onsite, remote and hybrid roles
+          </p>
         </div>
 
         <ul aria-label="Apps I have worked on" className="flex flex-wrap gap-3 pb-8">
@@ -95,21 +125,25 @@ function Apps() {
     <section id="apps" className="gutter py-20 lg:py-28">
       <div className="mx-auto max-w-[1296px]">
         <h2 className={`${heading} max-w-[18ch]`}>
-          Nine apps, three of them past 100,000 downloads
+          Eight apps, three of them past 100,000 downloads
         </h2>
         <p className="mt-5 text-lg">Download counts are from Google Play, December 2026.</p>
-        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {apps.map((app) => (
-            <AppPanel key={app.id} app={app} />
+        <SpotlightGrid className="mt-12">
+          <CaseStudy study={balloneStudy} />
+        </SpotlightGrid>
+        <SpotlightGrid className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {otherApps.map((app, i) => (
+            <AppPanel key={app.id} app={app} column={i % 3} />
           ))}
-        </div>
+        </SpotlightGrid>
 
         <h2 className={`${heading} mt-20 lg:mt-28`}>Mobile apps I’m building now</h2>
-        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <SpotlightGrid className="mt-12 grid gap-5">
+          <CaseStudy study={flavorhubStudy} />
           {clientApps.map((app) => (
             <ClientPanel key={app.name} app={app} />
           ))}
-        </div>
+        </SpotlightGrid>
       </div>
     </section>
   );

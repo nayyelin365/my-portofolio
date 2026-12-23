@@ -3,6 +3,8 @@ export const links = {
   linkedin: "https://www.linkedin.com/in/nay-ye-lin-meter-5a79261a7/",
   github: "https://github.com/nayyelin365",
   medium: "https://medium.com/@nayye5154",
+  /** Swap for a Google Drive link if you prefer; the PDF is also in /public. */
+  cv: "/Nay-Ye-Lin-CV.pdf",
 };
 
 export type App = {
@@ -68,7 +70,6 @@ export const apps: App[] = [
     id: "vvip9",
     name: "Smart Profile (VVIP9)",
     icon: "vvip9-icon.jpg",
-    downloads: "500+",
     text: "A digital business card. Tap an NFC card or scan a QR code to share contacts, social links, files and video.",
     play: play("com.htut.vvip9_digital_business_card_nfc_smart_profile_share_everything"),
   },
@@ -76,14 +77,8 @@ export const apps: App[] = [
     id: "zoolda",
     name: "Zoolda",
     icon: "zoolda-icon.png",
-    text: "A Korean health app. I integrated the Google Fit API to track health metrics, and built personalised doctor coaching, group creation and interactive lectures.",
+    text: "A Korean group-diet app (같이줄다) where friends lose weight together with expert coaching. I integrated the Google Fit API to track health metrics, and built personalised doctor coaching, group creation and interactive lectures.",
     play: play("kr.co.zoolda.dhb9"),
-  },
-  {
-    id: "chem",
-    name: "Highschool Chemistry",
-    icon: "chem-icon.png",
-    text: "Augmented-reality chemistry lessons with multiple-choice practice. I maintained and extended it in Kotlin and Java at 360ed.",
   },
   {
     id: "star",
@@ -98,6 +93,88 @@ export const apps: App[] = [
   },
 ];
 
+export type Link = { label: string; href: string; ariaLabel?: string };
+
+export type CaseStudy = {
+  id: string;
+  name: string;
+  /** Square app icon, or a wide wordmark shown on a white chip. */
+  logo: { src: string; wide?: boolean };
+  summary: string;
+  facts: { label: string; value: string }[];
+  sections: { title: string; text: string }[];
+  links: Link[];
+};
+
+const ballone = apps[0];
+
+/** Facts from Nay Ye Lin, December 2026. */
+export const balloneStudy: CaseStudy = {
+  id: ballone.id,
+  name: ballone.name,
+  logo: { src: `/apps/${ballone.icon}` },
+  summary:
+    "A football app for Myanmar fans with fixtures, live scores, highlights, line-ups and statistics. I led its move from native code to Flutter, and that move brought it to iOS.",
+  facts: [
+    { label: "Role", value: "Mobile lead, from the start" },
+    { label: "Team", value: "2 mobile developers, 2 backend developers" },
+    { label: "Stack", value: "Flutter, Bloc, WebSocket, REST, Firebase Cloud Messaging" },
+    { label: "Reach", value: "100K+ downloads, Android and iOS" },
+  ],
+  sections: [
+    {
+      title: "From native to Flutter in a month",
+      text: "I rewrote the native app in Flutter in one month and redesigned it with a glass-style interface along the way. With one codebase we could release on iOS, which the native app never reached.",
+    },
+    {
+      title: "Live match data",
+      text: "Scores and match events arrive over WebSocket, everything else over the REST API, and Bloc keeps each screen in step. Firebase Cloud Messaging sends a push notification for every event in a match.",
+    },
+    {
+      title: "The hardest part: dense, live screens",
+      text: "Live standings, the live ticker, line-ups and knockout tables each pack a lot of data onto a phone screen and keep changing while the match is played.",
+    },
+  ],
+  links: [
+    { label: "Google Play", href: ballone.play!, ariaLabel: "Ballone Star on Google Play" },
+    { label: "App Store", href: ballone.appStore!, ariaLabel: "Ballone Star on App Store" },
+  ],
+};
+
+/**
+ * The FlavorHub kitchen app is not on the app stores: it is installed on the
+ * restaurant's own devices for staff. The link goes to the client's website,
+ * which is not my work.
+ */
+export const flavorhubStudy: CaseStudy = {
+  id: "flavorhub",
+  name: "FlavorHub Kitchen",
+  logo: { src: "/apps/flavorhub-logo.svg", wide: true },
+  summary:
+    "A restaurant operating system for kitchen staff and managers: a live order board, refunds, menus and food labels, printing and staff attendance. It isn’t on the app stores; it’s installed on the restaurant’s own devices for staff.",
+  facts: [
+    { label: "Role", value: "Flutter developer, freelance" },
+    { label: "Since", value: "October 2025" },
+    { label: "Stack", value: "Flutter, Riverpod, Retrofit, Freezed, GoRouter, Pusher" },
+    { label: "Used by", value: "Kitchen staff and managers" },
+  ],
+  sections: [
+    {
+      title: "A live kitchen board",
+      text: "Orders arrive in real time over Pusher, with sound alerts, and move from pending to prep, ready and complete. Refunds and replacements are logged per item with who approved them, and managers approve by scanning a QR code.",
+    },
+    {
+      title: "One print layer for every printer",
+      text: "Receipts, kitchen chits and food labels print on Zebra, Star and ESC/POS printers over Ethernet, Bluetooth and USB. Zebra gets ZPL commands; the others get Flutter layouts drawn as bitmaps. Kitchens keep the printers they already own.",
+    },
+    {
+      title: "Face-scan attendance and a shift timeline",
+      text: "Staff register and clock in by face through one consent, capture and result flow, and the backend does the matching. Managers plan shifts on a custom 24-hour timeline that handles overnight shifts.",
+    },
+  ],
+  links: [{ label: "About FlavorHub", href: "https://goflavorhub.up.railway.app/" }],
+};
+
 export type ClientApp = { name: string; text: string; url: string };
 
 /**
@@ -109,11 +186,6 @@ export const clientApps: ClientApp[] = [
     name: "Merriday",
     text: "The mobile app for a New York City sublet marketplace, where renters browse listings, tour, sign and pay in one place.",
     url: "https://merriday-frontend.up.railway.app/en",
-  },
-  {
-    name: "FlavorHub",
-    text: "The mobile app for a food-ordering service, where customers pick a kitchen, browse its menu, and order now or ahead.",
-    url: "https://goflavorhub.up.railway.app/",
   },
 ];
 
@@ -128,12 +200,12 @@ export const jobs = [
     when: "Feb 2025 – now",
     role: "Freelance Flutter Developer",
     where: "Bangkok",
-    text: "Currently building the mobile apps for Merriday and FlavorHub. I design, build and deploy Android, iOS and web apps for clients, from first requirements to release. Backends run on Firebase or AWS (Lambda with Python, DynamoDB, Cognito, S3, CloudFront), with CI/CD and tests.",
+    text: "Currently building the mobile apps for Merriday and FlavorHub. I design, build and deploy Android, iOS and Flutter web apps for clients, from first requirements to release. Backends run on Firebase or AWS (Lambda with Python, DynamoDB, Cognito, S3, CloudFront), with CI/CD and tests.",
   },
   {
     when: "Aug 2024 – Feb 2025",
     role: "Flutter Developer",
-    where: "LeanCommerence, remote",
+    where: "LeanCommerce, remote",
     text: "Built AI-powered mobile and web apps for healthcare, trading and search, using the ChatGPT and Upstage APIs with custom prompt design. Riverpod, a features-first structure and automated tests.",
   },
   {
@@ -168,6 +240,7 @@ export const skills = [
       "Google Maps",
       "Push notifications",
       "Localization and flavors",
+      "Flutter web",
       "Animation, responsive and adaptive UI",
       "Unit testing and debugging",
     ],
@@ -209,7 +282,6 @@ export const certificates: Credential[] = [
   { title: "AWS Technical Essentials", detail: "AWS" },
   { title: "ChatGPT Prompt Engineering", detail: "DeepLearning.AI" },
   { title: "Agile with Atlassian Jira", detail: "Coursera, Jul 2024" },
-  { title: "English Career Development", detail: "Coursera, Jul 2024" },
   { title: "Complete Flutter Foundation", detail: "CodeWithAndrea, Feb 2024" },
   { title: "Dart Foundation", detail: "CodeWithAndrea, Dec 2023" },
 ];

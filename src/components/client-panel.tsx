@@ -2,7 +2,7 @@ import type { ClientApp } from "@/data/portfolio";
 
 export function ClientPanel({ app }: { app: ClientApp }) {
   return (
-    <article className="flex flex-col items-start rounded-3xl bg-panel p-6 sm:p-9">
+    <article className="card flex flex-col items-start rounded-3xl bg-panel p-6 sm:p-9">
       <h3 className="text-3xl leading-tight font-bold">{app.name}</h3>
       <p className="mt-4 mb-6 max-w-[58ch] text-lg leading-relaxed">{app.text}</p>
       <a

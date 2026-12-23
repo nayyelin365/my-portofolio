@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nay Ye Lin, Senior Flutter Developer, CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #111315; --muted: #5b6168; --line: #dfe2e6; --panel: #f3f5f7;
+    --blue: #0175c2; --sky: #54c5f8; --black: #000;
+  }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Familjen Grotesk", system-ui, sans-serif; color: var(--ink); font-size: 9.1pt; line-height: 1.4; }
+  a { color: inherit; text-decoration: none; }
+  .page { width: 210mm; height: 297mm; overflow: hidden; position: relative; page-break-after: always; display: flex; flex-direction: column; }
+  .page:last-child { page-break-after: auto; }
+
+  /* Header */
+  header { flex-shrink: 0; background: var(--black); color: #fff; padding: 9mm 14mm 7.5mm; display: flex; gap: 10mm; align-items: center; position: relative; overflow: hidden; }
+  header .text { flex: 1; position: relative; z-index: 1; }
+  h1 { font-size: 36pt; line-height: .9; letter-spacing: -.035em; font-weight: 700; }
+  .title { margin-top: 3.2mm; font-size: 14pt; font-weight: 600; color: var(--sky); }
+  .summary { margin-top: 3mm; max-width: 120mm; font-size: 10pt; line-height: 1.45; color: #e7e9ec; }
+  .contact { margin-top: 4mm; display: flex; flex-wrap: wrap; gap: 1.6mm 6mm; font-size: 9pt; color: #fff; }
+  .contact span { display: inline-flex; align-items: center; gap: 1.6mm; }
+  .contact b { color: var(--sky); font-weight: 600; }
+  .open { margin-top: 3.6mm; display: inline-block; border: .3mm solid var(--sky); color: var(--sky); border-radius: 99px; padding: 1.2mm 3.6mm; font-size: 9pt; font-weight: 600; }
+  .photo { width: 40mm; height: 50mm; border-radius: 5mm; object-fit: cover; object-position: 60% 30%; position: relative; z-index: 1; flex-shrink: 0; }
+  .grains { position: absolute; right: 50mm; top: 0; height: 100%; width: 34mm; z-index: 0; opacity: .9; }
+
+  /* Body */
+  .body { flex: 1; display: grid; grid-template-columns: 1fr 58mm; }
+  main { padding: 6.5mm 8mm 5mm 14mm; }
+  aside { background: var(--panel); padding: 7mm 10mm 6mm 7mm; }
+  h2 { font-size: 8.4pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--blue); display: flex; align-items: center; gap: 2.5mm; }
+  h2::after { content: ""; flex: 1; height: .3mm; background: var(--line); }
+  aside h2::after { background: #d3d7dc; }
+  section + section { margin-top: 5mm; }
+
+  .job { display: grid; grid-template-columns: 22mm 1fr; gap: 0 4mm; padding-top: 2.8mm; }
+  .job + .job { margin-top: 1mm; border-top: .25mm solid var(--line); }
+  .when { font-size: 8.6pt; color: var(--muted); padding-top: .6mm; }
+  .when.now { color: var(--ink); font-weight: 700; }
+  h3 { font-size: 11pt; font-weight: 700; line-height: 1.2; }
+  .where { color: var(--muted); font-size: 9pt; }
+  .job p, .job ul { margin-top: 1mm; }
+  ul { list-style: none; }
+  .job li { position: relative; padding-left: 3.6mm; margin-top: .5mm; }
+  .job li::before { content: ""; position: absolute; left: 0; top: 1.9mm; width: 1.4mm; height: 1.4mm; background: var(--sky); border-radius: .3mm; }
+
+  aside ul.list li { padding: 1mm 0; border-top: .25mm solid #dde1e5; font-size: 9pt; line-height: 1.35; }
+  aside ul.list li:first-child { border-top: 0; }
+  aside h4 { font-size: 9.4pt; font-weight: 700; margin-top: 3.2mm; }
+  aside h4:first-of-type { margin-top: 2.4mm; }
+  .cred { margin-top: 1.8mm; font-size: 9pt; line-height: 1.35; }
+  .cred b { display: block; font-weight: 600; font-size: 9.4pt; }
+  .cred span { color: var(--muted); }
+
+  .stats { display: grid; gap: 1.8mm; margin-top: 2.6mm; }
+  .stat { background: #fff; border-radius: 2.4mm; padding: 2.2mm 3mm; display: grid; grid-template-columns: 17mm 1fr; align-items: center; gap: 2mm; }
+  .stat b { display: block; font-size: 13pt; line-height: 1; font-weight: 700; color: var(--blue); letter-spacing: -.02em; }
+  .stat span { display: block; font-size: 8pt; line-height: 1.25; color: var(--muted); }
+
+  /* Page 2 */
+  .top { flex-shrink: 0; background: var(--black); color: #fff; padding: 5.5mm 14mm; display: flex; justify-content: space-between; align-items: baseline; }
+  .top b { font-size: 13pt; }
+  .top span { color: var(--sky); font-size: 9.4pt; font-weight: 600; }
+  .p2 { padding: 6mm 14mm 4mm; flex: 1; display: flex; flex-direction: column; }
+  .case { border: .3mm solid var(--line); border-radius: 4mm; padding: 4.6mm 5mm; margin-top: 3mm; display: grid; grid-template-columns: 58mm 1fr; gap: 6mm; }
+  .case-head { display: flex; align-items: center; gap: 3mm; }
+  .case-head img { width: 13mm; height: 13mm; border-radius: 3mm; object-fit: cover; }
+  .case-head .wordmark { width: auto; height: 7mm; border-radius: 0; }
+  .case h3 { font-size: 13pt; }
+  .case .lede { margin-top: 2.6mm; font-size: 9.2pt; color: var(--ink); }
+  .facts { margin-top: 3mm; }
+  .facts div { border-top: .25mm solid var(--line); padding: 1.3mm 0; font-size: 8.8pt; line-height: 1.3; }
+  .facts dt { font-size: 7.6pt; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+  .points li { padding: 1.8mm 0; border-top: .25mm solid var(--line); }
+  .points li:first-child { border-top: 0; padding-top: 0; }
+  .points b { display: block; font-size: 10pt; }
+  .points b i { font-style: normal; color: var(--blue); margin-right: 1.6mm; }
+  .points p { margin-top: .5mm; font-size: 8.8pt; }
+
+  .apps { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2mm 6mm; margin-top: 3mm; }
+  .app { display: grid; grid-template-columns: 10mm 1fr; gap: 3mm; align-items: start; }
+  .app img { width: 10mm; height: 10mm; border-radius: 2.4mm; object-fit: cover; background: #fff; border: .2mm solid var(--line); }
+  .app b { font-size: 9.6pt; }
+  .app em { font-style: normal; color: var(--blue); font-weight: 700; font-size: 8.4pt; margin-left: 1.6mm; }
+  .app p { font-size: 8.6pt; line-height: 1.35; color: var(--muted); margin-top: .3mm; }
+
+  footer { margin-top: auto; flex-shrink: 0; background: var(--black); color: #fff; padding: 5mm 14mm; display: flex; justify-content: space-between; align-items: center; font-size: 9.2pt; }
+  footer b { font-size: 12pt; }
+  footer .sky { color: var(--sky); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <header>
+    <svg class="grains" viewBox="0 0 34 70" preserveAspectRatio="none" aria-hidden="true" id="grains"></svg>
+    <div class="text">
+      <h1>Nay Ye Lin</h1>
+      <p class="title">Senior Flutter Developer</p>
+      <p class="summary">Senior Flutter Developer at HTUT, remote from Bangkok, building mobile apps since 2019. I led HTUT’s move from native to Flutter, and three of my Android and iOS apps have passed 100,000 downloads.</p>
+      <div class="contact">
+        <span><b>Email</b><a href="mailto:nayyelin365.dev@gmail.com">nayyelin365.dev@gmail.com</a></span>
+        <span><b>Based in</b>Bangkok, Thailand</span>
+        <span><b>LinkedIn</b><a href="https://www.linkedin.com/in/nay-ye-lin-meter-5a79261a7/">in/nay-ye-lin-meter</a></span>
+        <span><b>GitHub</b><a href="https://github.com/nayyelin365">github.com/nayyelin365</a></span>
+        <span><b>Medium</b><a href="https://medium.com/@nayye5154">medium.com/@nayye5154</a></span>
+      </div>
+      <p class="open">Open to onsite, remote and hybrid roles</p>
+    </div>
+    <img class="photo" src="../public/profile.jpeg" alt="Nay Ye Lin">
+  </header>
+
+  <div class="body">
+    <main>
+      <section>
+        <h2>Experience</h2>
+
+        <div class="job">
+          <p class="when now">2026 – now</p>
+          <div>
+            <h3>Senior Flutter Developer</h3>
+            <p class="where">HTUT · remote from Bangkok</p>
+            <p>Back with the team where I spent four years, now working remotely.</p>
+          </div>
+        </div>
+
+        <div class="job">
+          <p class="when now">Feb 2025 – now</p>
+          <div>
+            <h3>Freelance Flutter Developer</h3>
+            <p class="where">Bangkok</p>
+            <ul>
+              <li>Building the mobile apps for Merriday, a New York City sublet marketplace, and FlavorHub, a restaurant operating system for kitchen staff.</li>
+              <li>Design, build and deploy Android, iOS and Flutter web apps for clients, from first requirements to release.</li>
+              <li>Backends on Firebase or AWS (Lambda with Python, DynamoDB, Cognito, S3, CloudFront), with CI/CD and tests.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="job">
+          <p class="when">Aug 2024 – Feb 2025</p>
+          <div>
+            <h3>Flutter Developer</h3>
+            <p class="where">LeanCommerce · remote</p>
+            <ul>
+              <li>Built AI-powered mobile and web apps for healthcare, trading and search, using the ChatGPT and Upstage APIs with custom prompt design.</li>
+              <li>Riverpod, a features-first structure and automated tests.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="job">
+          <p class="when">Feb – Jul 2024</p>
+          <div>
+            <h3>Flutter Developer</h3>
+            <p class="where">Fluttera · Chiang Mai</p>
+            <ul>
+              <li>Connected mobile apps to the company’s IoT devices and turned their live data into charts, over REST APIs and Firebase.</li>
+              <li>Generated PDF reports of test results and user data.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="job">
+          <p class="when">2020 – 2024</p>
+          <div>
+            <h3>Senior Flutter Developer</h3>
+            <p class="where">HTUT · Yangon</p>
+            <ul>
+              <li>Joined as a junior and grew into the lead role.</li>
+              <li>Led the move of every native app to Flutter. Rewrote Ballone Star in one month and brought it to iOS.</li>
+              <li>Led a mobile team of two developers, working with two backend developers, and planned and divided the work in Jira and Figma.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="job">
+          <p class="when">2019 – 2020</p>
+          <div>
+            <h3>Junior Android Developer</h3>
+            <p class="where">360ed · Yangon</p>
+            <p>Started as an intern, then built internal tools and maintained production apps in Java and Kotlin, with MVC, MVP and MVVM.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside>
+      <section>
+        <h2>At a glance</h2>
+        <div class="stats">
+          <div class="stat"><b>2019</b><span>building mobile apps since</span></div>
+          <div class="stat"><b>3</b><span>apps past 100K downloads</span></div>
+          <div class="stat"><b>1 mo</b><span>to move Ballone Star from native to Flutter</span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <h4>Flutter</h4>
+        <ul class="list">
+          <li>Bloc, Riverpod, Cubit, Provider</li>
+          <li>Clean architecture</li>
+          <li>REST with Dio, Retrofit; WebSocket</li>
+          <li>Hive, Sqflite, Isar</li>
+          <li>Push notifications, Google Maps, payments</li>
+          <li>Flutter web; responsive and adaptive UI</li>
+          <li>Animation</li>
+          <li>Unit and widget tests</li>
+        </ul>
+        <h4>Cloud and backend</h4>
+        <ul class="list">
+          <li>Firebase Auth, Firestore, Functions, Messaging</li>
+          <li>AWS Lambda, API Gateway, DynamoDB, Cognito, S3</li>
+          <li>CI/CD</li>
+        </ul>
+        <h4>Languages and tools</h4>
+        <ul class="list">
+          <li>Dart, Kotlin, Java</li>
+          <li>Git, Jira, Figma, Postman</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div class="top"><b>Nay Ye Lin</b><span>Selected work</span></div>
+
+  <div class="p2">
+    <section>
+      <h2>Case studies</h2>
+
+      <div class="case">
+        <div>
+          <div class="case-head">
+            <img src="../public/apps/ballone-icon.jpg" alt="">
+            <div><h3>Ballone Star</h3><p class="where">HTUT · Football · 100K+ downloads</p></div>
+          </div>
+          <p class="lede">Football for Myanmar fans: fixtures, live scores, highlights, line-ups and statistics.</p>
+          <dl class="facts">
+            <div><dt>Role</dt><dd>Mobile lead, from the start</dd></div>
+            <div><dt>Team</dt><dd>2 mobile, 2 backend developers</dd></div>
+            <div><dt>Stack</dt><dd>Flutter, Bloc, WebSocket, REST, FCM</dd></div>
+          </dl>
+        </div>
+        <ul class="points">
+          <li><b><i>01</i>From native to Flutter in a month</b><p>Rewrote the native app in Flutter in one month with a new glass-style interface. One codebase brought it to iOS, which the native app never reached.</p></li>
+          <li><b><i>02</i>Live match data</b><p>Scores and match events arrive over WebSocket, everything else over REST, and Bloc keeps each screen in step. FCM sends a push notification for every event in a match.</p></li>
+          <li><b><i>03</i>Dense, live screens</b><p>Live standings, the live ticker, line-ups and knockout tables pack a lot of data onto a phone and keep changing while the match is played.</p></li>
+        </ul>
+      </div>
+
+      <div class="case">
+        <div>
+          <div class="case-head">
+            <img class="wordmark" src="../public/apps/flavorhub-logo.svg" alt="FlavorHub">
+          </div>
+          <h3 style="margin-top:2.6mm">FlavorHub Kitchen</h3>
+          <p class="where">Freelance · Restaurant operations · since Oct 2025</p>
+          <p class="lede">A restaurant operating system for kitchen staff and managers, installed on the restaurant’s own devices.</p>
+          <dl class="facts">
+            <div><dt>Role</dt><dd>Flutter developer</dd></div>
+            <div><dt>Stack</dt><dd>Flutter, Riverpod, Retrofit, Freezed, GoRouter, Pusher</dd></div>
+          </dl>
+        </div>
+        <ul class="points">
+          <li><b><i>01</i>A live kitchen board</b><p>Orders arrive in real time over Pusher with sound alerts. Refunds and replacements are logged per item with who approved them; managers approve by QR scan.</p></li>
+          <li><b><i>02</i>One print layer for every printer</b><p>Receipts, kitchen chits and food labels print on Zebra, Star and ESC/POS printers over Ethernet, Bluetooth and USB: ZPL for Zebra, Flutter layouts as bitmaps for the rest.</p></li>
+          <li><b><i>03</i>Face-scan attendance and a shift timeline</b><p>Staff register and clock in by face through one consent, capture and result flow. Managers plan shifts on a custom 24-hour timeline that handles overnight shifts.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>More apps</h2>
+      <div class="apps">
+        <div class="app"><img src="../public/apps/dhamma-icon.jpg" alt=""><div><b>Htut Dhamma Puzar</b><em>100K+</em><p>Daily worship in Pali and Myanmar, with prayer-bead counting.</p></div></div>
+        <div class="app"><img src="../public/apps/star-icon.jpg" alt=""><div><b>Star Channel</b><em>100K+</em><p>Video, articles and news, from health and history to sport.</p></div></div>
+        <div class="app"><img src="../public/apps/nansan-icon.jpg" alt=""><div><b>Nan San Japanese Book Shop</b><em>10K+</em><p>Japanese course books with audio tracks and PDFs.</p></div></div>
+        <div class="app"><img src="../public/apps/yoga-icon.jpg" alt=""><div><b>Yoga Master</b><em>5K+</em><p>Guided yoga lessons with progress tracking.</p></div></div>
+        <div class="app"><img src="../public/apps/zoolda-icon.png" alt=""><div><b>Zoolda</b><p>Korean group-diet app: Google Fit, expert coaching, groups and lectures.</p></div></div>
+        <div class="app"><img src="../public/apps/nayla-icon.jpg" alt=""><div><b>NayLa</b><p>Myanmar calendar with tarot, numerology and astrologers.</p></div></div>
+      </div>
+    </section>
+
+    <section style="display:grid;grid-template-columns:1fr 1fr 0.6fr;gap:8mm">
+      <div>
+        <h2>Education</h2>
+        <p class="cred"><b>Bachelor of Design</b><span>University of Computer Studies, Monywa, 2014–2020</span></p>
+        <p class="cred"><b>English Program</b><span>UMK English Language School, 2022–2023</span></p>
+      </div>
+      <div>
+        <h2>Certificates</h2>
+        <p class="cred"><b>AWS Technical Essentials</b><span>AWS</span></p>
+        <p class="cred"><b>Complete Flutter Foundation</b><span>CodeWithAndrea, 2024</span></p>
+        <p class="cred"><b>Agile with Atlassian Jira</b><span>Coursera, 2024</span></p>
+      </div>
+      <div>
+        <h2>Languages</h2>
+        <p class="cred"><b>Myanmar</b></p>
+        <p class="cred"><b>English</b></p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div><b>Have an app in mind?</b></div>
+    <div><span class="sky">nayyelin365.dev@gmail.com</span> · Bangkok, Thailand</div>
+  </footer>
+</div>
+
+<script>
+  // Particle grains between the text and the photo, echoing the site's hero.
+  const svg = document.getElementById("grains");
+  let seed = 7;
+  const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const colors = ["#54c5f8", "#0175c2", "#ffffff", "#54c5f8"];
+  let out = "";
+  for (let i = 0; i < 260; i++) {
+    const x = Math.pow(rand(), 0.55) * 34;
+    const y = rand() * 70;
+    const s = 0.35 + rand() * 0.9;
+    const o = (x / 34) * (0.25 + rand() * 0.75);
+    out += `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${s.toFixed(2)}" height="${(s * 0.5).toFixed(2)}" fill="${colors[i % 4]}" opacity="${o.toFixed(2)}"/>`;
+  }
+  svg.innerHTML = out;
+</script>
+</body>
+</html>
