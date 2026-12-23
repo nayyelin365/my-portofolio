@@ -285,3 +285,13 @@ export const certificates: Credential[] = [
   { title: "Complete Flutter Foundation", detail: "CodeWithAndrea, Feb 2024" },
   { title: "Dart Foundation", detail: "CodeWithAndrea, Dec 2023" },
 ];
+
+export type Stat = { value: string; suffix?: string; label: string };
+
+/** The summary bar under the hero. Keep every number checkable. */
+export const stats: Stat[] = [
+  { value: "6", suffix: "+", label: "Years building mobile apps" },
+  { value: "100K", suffix: "+", label: "Downloads on each of three apps" },
+  { value: "10", suffix: "+", label: "Apps built for Android and iOS" },
+  { value: "1", suffix: " month", label: "Ballone Star, native to Flutter" },
+];

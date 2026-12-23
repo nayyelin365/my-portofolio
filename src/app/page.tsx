@@ -17,6 +17,7 @@ import {
   languages,
   links,
   skills,
+  stats,
 } from "@/data/portfolio";
 
 const otherApps = apps.filter((app) => app.id !== balloneStudy.id);
@@ -117,6 +118,24 @@ function Hero() {
         <HeroPhoto />
       </div>
     </header>
+  );
+}
+
+function Stats() {
+  return (
+    <section aria-label="At a glance" className="gutter pt-4 lg:pt-8">
+      <dl className="card mx-auto grid max-w-[1296px] grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 lg:grid-cols-4">
+        {stats.map((stat) => (
+          <div key={stat.label} className="flex flex-col-reverse justify-end bg-panel p-5 sm:p-8">
+            <dt className="mt-2 text-muted sm:text-lg">{stat.label}</dt>
+            <dd className="text-4xl leading-none font-bold tracking-tight sm:text-5xl">
+              {stat.value}
+              {stat.suffix && <span className="text-[#54c5f8]">{stat.suffix}</span>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }
 
@@ -270,6 +289,7 @@ export default function Home() {
     <>
       <Hero />
       <main>
+        <Stats />
         <Apps />
         <Experience />
         <Skills />
