@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Familjen_Grotesk } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 
-const grotesk = Familjen_Grotesk({
-  variable: "--font-grotesk",
+// Variable font; the opsz axis lets big headings tighten and small text open up.
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
+  axes: ["opsz"],
 });
 
 const title = "Nay Ye Lin, Senior Flutter Developer";
@@ -26,7 +28,7 @@ export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${grotesk.variable} antialiased`}>
+    <html lang="en" className={`${bricolage.variable} antialiased`}>
       {/* Browser extensions such as ColorZilla add attributes to <body> before
           React loads; without this, dev shows a hydration warning for them. */}
       <body suppressHydrationWarning>{children}</body>

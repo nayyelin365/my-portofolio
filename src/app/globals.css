@@ -6,7 +6,7 @@
   --color-muted: #b4b8be;
   --color-deep: #02569b;
   --color-blue: #0175c2;
-  --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
